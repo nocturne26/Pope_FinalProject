@@ -7,3 +7,7 @@ Fall 2026
 Goals for the next week:
 1. Finish planning how Veilbreak will use text files and ArrayLists.
 2. Decide how inheritance/polymorphism will fit into the final project.
+
+12/7/26
+
+I am going to be completely honest. I haven't touched this project since 11/16. This has been a really tough time. I haven't touched hardly any of my work. This week I'll be refiguring out where I am and continuing my work on this project.

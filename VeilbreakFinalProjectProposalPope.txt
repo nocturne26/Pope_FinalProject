@@ -1,0 +1,198 @@
+Chris Pope
+CIS 171
+11/16/26
+Veilbreak Final Project Proposal
+
+1. Project Introduction
+
+**Project Title:** Veilbreak
+
+For my final project, I want to continue working on Veilbreak, which was my midterm project. Veilbreak is a paranormal investigation game where the player chooses a haunted location, enters different rooms, searches for paranormal equipment, and uses that equipment to investigate hauntings.
+
+The player has a courage level and a score. Some hauntings require stronger equipment, so the player may have to leave one room, investigate somewhere else, find better equipment, and then come back later.
+
+I had already talked with you about continuing to use Veilbreak for some of the later assignments instead of creating separate programs for each topic. For example, we discussed using the ArrayList assignment to start changing the room structure in Veilbreak, using a static class variable somewhere in the project, and eventually moving the game data into text files and reading that data into ArrayLists. We also talked about creating CRC cards for the classes as part of planning the project.
+
+For the final, I want to keep building on those changes and clean up some of the parts of the midterm that I knew still needed work.
+
+2. IPO Plan
+
+Inputs
+
+The user will enter or choose:
+
+- Investigator name
+- Haunted location
+- Room within that location
+- Whether they want to search for equipment, investigate, or leave the room
+- Which equipment they want to use during an investigation
+- Whether they want to continue playing or exit
+
+The program will also use information from one or more text files. I plan for the text files to eventually hold information that is currently hard-coded into the program, such as room names, room descriptions, locations, and possibly the hauntings and equipment assigned to each room.
+
+Processing
+
+The program will:
+
+- Load game data
+- Store room objects in an ArrayList
+- Display haunted locations for the player to choose from
+- Display the rooms that belong to the selected location
+- Allow the player to search for equipment
+- Add equipment found to the investigator
+- Allow the player to choose equipment for an investigation
+- Randomly select a haunting from the room
+- Compare the equipment level to the level required for that haunting
+- Update the player's score and courage
+- Track hauntings that have already been discovered
+- Track completed rooms
+- Track investigation attempts
+- Allow the player to move between locations and rooms
+- End the game if the player chooses to exit or runs out of courage
+
+There are also some things from the midterm that I already know I need to fix. For example, I need to prevent the same haunting from being counted more than once, finish the room completion logic, and make sure the equipment check works correctly when the equipment level exactly matches the level needed.
+
+I am still working out exactly how I want to use inheritance and polymorphism. I do not want to add inheritance just to say I used it if it does not make sense with the rest of the game.
+
+Outputs
+
+The program will display:
+
+- Game instructions
+- Current investigator name
+- Current courage level
+- Current score
+- Available haunted locations
+- Room names and descriptions
+- Equipment found
+- Equipment descriptions and levels
+- Haunting names and descriptions
+- Whether the selected equipment was strong enough
+- Changes to score and courage
+- Room completion information
+- Error messages for invalid input
+- Final game statistics when the game ends
+
+The final statistics may include things such as equipment found, hauntings discovered, investigation attempts, rooms completed, remaining courage, and final score.
+
+3. Collection Utilization
+
+I am currently changing the room setup to use an ArrayList<Rooms>.
+
+Originally, each haunted location had its own separate room array. After our meeting, I started changing that so the room itself also stores the location name and location description. My goal is to eventually have all of the rooms in one ArrayList instead of having several separate room arrays.
+
+This has already created a few things I need to redesign. For example, the current location menu loops through the rooms, so it repeats the location name for every room. I will need to change that so it only displays each location once.
+
+I may still use regular arrays in other parts of the game where they make sense.
+
+4. Text File Utilization
+
+We had already discussed moving the game data out of the Java code and putting it into text files.
+
+My plan is to have the program read room information from a text file and use that information to create room objects that are added to the ArrayList.
+
+The file will probably include things such as:
+
+- Location name
+- Location description
+- Room name
+- Room description
+- Hauntings assigned to that room
+- Equipment assigned to that room
+
+One part I am still working out is how to store the references to the haunting and equipment objects in the file. Right now those relationships are written directly in the Java code, so I need to figure out the cleanest way to represent them in the file.
+
+We also discussed using a delimiter so I can separate the different fields when I read each line. I had considered using something other than a comma because many of my descriptions already contain commas.
+
+5. Object-Oriented Design
+
+The project currently has several classes.
+
+Investigator
+
+Stores information about the player, including:
+- Name
+- Courage
+- Score
+- Equipment collected
+- Equipment count
+- Hauntings discovered
+- Rooms completed
+- Investigation attempts
+
+Some of the methods include updating courage, updating score, adding equipment, tracking discovered hauntings, tracking completed rooms, and tracking investigation attempts.
+
+Rooms
+
+Stores:
+- Location name
+- Location description
+- Room name
+- Room description
+- Hauntings in the room
+- Hidden equipment
+- Whether the room is completed
+- Whether the equipment has been found
+
+The room class will also eventually help determine when a room has been completely investigated.
+
+Equipment
+
+Stores:
+- Equipment name
+- Description
+- Equipment level
+- Availability
+
+Haunting
+
+Stores:
+- Haunting name
+- Description
+- Haunting level
+- Required equipment level
+- Score value
+- Courage effect
+- Whether it has already been discovered
+
+Driver
+
+The driver contains the main game loop and controls the order of gameplay and user input.
+
+There is already composition in the project. A room has haunting events and hidden equipment, and an investigator has equipment and completed room information.
+
+I still need to decide what inheritance relationship I want to use. I want to work that out before changing the class structure because I want it to actually fit the game.
+
+6. Main Driver Program
+
+The driver will continue to control the main gameplay.
+
+The basic flow is:
+
+1. Load the game data
+2. Display the instructions
+3. Ask for the investigator's name
+4. Show the haunted locations
+5. Let the user choose a location
+6. Show the rooms for that location
+7. Let the user choose a room
+8. Let the user search, investigate, or leave
+9. Update game information based on the player's choices
+10. Continue until the player exits or their courage reaches zero
+11. Display final game statistics
+
+The program will mainly use numbered menus. I also want to improve the input validation so incorrect entries do not cause the game to crash or behave strangely.
+
+7. GUI Components
+
+I am still interested in eventually creating a GUI for Veilbreak, but I am not making that my main goal for the final.
+
+I want to get the underlying program working correctly first, especially the ArrayList changes, file input, room completion logic, testing, and class structure. If I have enough time after that, I may work on a GUI.
+
+8. Project Originality
+
+Veilbreak is based on my interest in paranormal investigation and haunted locations. The locations, equipment, and haunting events are based around that theme instead of being a common game project.
+
+I also chose to keep working on it because there were already things during the midterm that I wanted to improve, and the later topics in the course gave me better ways to organize some of the code.
+
+Since the midterm, I have already started changing the room structure to use an ArrayList, added a static variable to track investigation attempts, and discussed moving the game data to text files. The final project gives me a reason to finish those changes and apply the concepts from the rest of the semester to the same project instead of creating another unrelated program.
