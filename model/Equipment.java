@@ -27,7 +27,14 @@ public class Equipment {
         this.equipmentLevel = 0;
         this.isAvailable = false;
     }
-    
+
+    public Equipment(Equipment original) {
+        this.name = original.name;
+        this.description = original.description;
+        this.equipmentLevel = original.equipmentLevel;
+        this.isAvailable = false;
+    }
+
     public Equipment(String name, String description, int equipmentLevel) {
         this.name = name;
         this.description = description;

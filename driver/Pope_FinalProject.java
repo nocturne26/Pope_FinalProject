@@ -173,11 +173,11 @@ public class Pope_FinalProject {
                                 Haunting[] hauntingEvent = new Haunting[hauntingIndices.length];
                                 for (int i = 0; i < hauntingIndices.length; i++) {
                                         int hauntingIndex = Integer.parseInt(hauntingIndices[i]);
-                                        hauntingEvent[i] = hauntingList.get(hauntingIndex);
+                                        hauntingEvent[i] = new Haunting(hauntingList.get(hauntingIndex));
                                 }                                      
 
                                 int equipmentIndex = Integer.parseInt(parts[4]);
-                                Equipment hiddenEquipment = equipmentList.get(equipmentIndex);
+                                Equipment hiddenEquipment = new Equipment(equipmentList.get(equipmentIndex));
 
                                 Rooms currentRoom = new Rooms(locationName, locationDescription, roomName, roomDescription, hauntingEvent, hiddenEquipment);
                                 roomList.add(currentRoom);
@@ -199,18 +199,15 @@ public class Pope_FinalProject {
                 loadLocations(locationList);
                 loadRooms(roomList, locationList, hauntingList, equipmentList);
 
-                System.out.println(equipmentList.size());
-                System.out.println(hauntingList.size());
-                System.out.println(locationList.size());
-                System.out.println(roomList.size());
+                roomList.get(0).getHauntingEvent()[0].setDiscovered(true);
 
+                System.out.println(roomList.get(0).getHauntingEvent()[0].isDiscovered());
+                System.out.println(roomList.get(4).getHauntingEvent()[0].isDiscovered());
 
-                System.out.println(roomList.get(0).getLocation());
-                System.out.println(roomList.get(0).getRoomName());
-                System.out.println(roomList.get(0).getHiddenEquipment().getName());
-                for (Haunting h : roomList.get(0).getHauntingEvent()) {
-                System.out.println(h.getName());
-                }
+                roomList.get(0).getHiddenEquipment().setAvailable(true);
+
+                System.out.println(roomList.get(0).getHiddenEquipment().isAvailable());
+                System.out.println(roomList.get(4).getHiddenEquipment().isAvailable());
 
                 Scanner itsukki = new Scanner(System.in);
 

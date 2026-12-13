@@ -30,6 +30,16 @@ public class Haunting    {
         this.courageEffect = 0;
         this.isDiscovered = false;
     }
+    
+    public Haunting(Haunting original) {
+        this.name = original.name;
+        this.description = original.description;
+        this.hauntingLevel = original.hauntingLevel;
+        this.requiredEquipmentLevel = original.requiredEquipmentLevel;
+        this.scoreValue = original.scoreValue;
+        this.courageEffect = original.courageEffect;
+        this.isDiscovered = false;
+    }
 
     public Haunting(String name, String description, int hauntingLevel, int requiredEquipmentLevel, int scoreValue, int courageEffect) {
         this.name = name;
