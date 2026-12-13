@@ -107,6 +107,10 @@ public class Haunting    {
         this.isDiscovered = isDiscovered;
     }
 
+    /**
+     * Returns the haunting information.
+     * @return a string representation of the haunting
+     */
     @Override
     public String toString() {
         return "Haunting [name=" + name + ", description=" + description + ", hauntingLevel=" + hauntingLevel

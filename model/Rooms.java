@@ -100,14 +100,28 @@ public class Rooms {
         this.isEquipmentFound = isEquipmentFound;
     }
 
-    /**
-     * Will check whether all hauntings in a room have been discovered.
-     * This method will be completed as room investigation logic is added.
-     */
-    public static void checkRoomCompletion() {
-        System.out.println("FIXME finish checkRoomCompletion() to see if the rooms been investigated completely");
-    }
+/**
+ * Checks whether the room's equipment has been collected
+ * and all hauntings have been discovered.
+ * @return true if all room completion requirements are met
+ */
+    public boolean checkRoomCompletion() {
+        if (!isEquipmentFound) {
+            return false;
+        }
 
+        for (Haunting haunting : hauntingEvent) {
+            if (haunting == null || !haunting.isDiscovered()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+    /**
+     * Returns the room's information.
+     * @return a string representation of the room
+     */
     @Override
     public String toString() {
         return "Rooms [location=" + location + ", locationDescription=" + locationDescription + "roomName=" + roomName + ", roomDescription=" + roomDescription + ", hiddenEquipment=" + hiddenEquipment

@@ -74,10 +74,10 @@ public class Equipment {
         this.isAvailable = isAvailable;
     }
 
-    // public void useEquipment() {
-
-    // }
-
+    /**
+     * Returns the equipment information.
+     * @return a string representation of the equipment
+     */
     @Override
     public String toString() {
         return "Equipment [name=" + name + ", description=" + description + ", equipmentLevel=" + equipmentLevel

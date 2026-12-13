@@ -15,11 +15,13 @@
 
 package model;
 
+import java.util.ArrayList;
+
 public class Investigator {
     private String name;
-    private int investigatorCourage, investigatorScore, eventsDiscovered, equipmentCount, roomsCompletedCount;
-    private Equipment[] equipment;
-    private Rooms[] roomsCompleted;
+    private int investigatorCourage, investigatorScore, eventsDiscovered;
+    private ArrayList<Equipment> equipment;
+    private ArrayList<Rooms> roomsCompleted;
     private static int investigationAttempts = 0;
     
     public Investigator() {
@@ -27,21 +29,17 @@ public class Investigator {
         this.investigatorCourage = 100;
         this.investigatorScore = 0;
         this.eventsDiscovered = 0;
-        this.equipmentCount = 0;
-        this.roomsCompletedCount = 0;
-        this.equipment = new Equipment[10];
-        this.roomsCompleted = new Rooms[10];
-    }  
-    
+        this.equipment = new ArrayList<>();
+        this.roomsCompleted = new ArrayList<>();
+    }
+
     public Investigator(String name) {
         this.name = name;
         this.investigatorCourage = 100;
         this.investigatorScore = 0;
         this.eventsDiscovered = 0;
-        this.equipmentCount = 0;
-        this.roomsCompletedCount = 0;
-        this.equipment = new Equipment[10];
-        this.roomsCompleted = new Rooms[10];
+        this.equipment = new ArrayList<>();
+        this.roomsCompleted = new ArrayList<>();
     }
 
     public String getName() {
@@ -60,19 +58,20 @@ public class Investigator {
         return eventsDiscovered;
     }
 
+
     public int getEquipmentCount() {
-        return equipmentCount;
+        return equipment.size();
     }
 
     public int getRoomsCompletedCount() {
-        return roomsCompletedCount;
+        return roomsCompleted.size();
     }
 
-    public Equipment[] getEquipment() {
+    public ArrayList<Equipment> getEquipment() {
         return equipment;
     }
 
-    public Rooms[] getRoomsCompleted() {
+    public ArrayList<Rooms> getRoomsCompleted() {
         return roomsCompleted;
     }
 
@@ -96,49 +95,49 @@ public class Investigator {
         this.eventsDiscovered = eventsDiscovered;
     }
 
-    public void setEquipmentCount(int equipmentCount) {
-        this.equipmentCount = equipmentCount;
-    }
-
-    public void setRoomsCompletedCount(int roomsCompletedCount) {
-        this.roomsCompletedCount = roomsCompletedCount;
-    }
-
-    public void setEquipment(Equipment[] equipment) {
+    public void setEquipment(ArrayList<Equipment> equipment) {
         this.equipment = equipment;
     }
 
-    public void setRoomsCompleted(Rooms[] roomsCompleted) {
+    public void setRoomsCompleted(ArrayList<Rooms> roomsCompleted) {
         this.roomsCompleted = roomsCompleted;
     }
 
     /**
-     * Updates the investigator's courage based on the courage effect
-     * of a haunted event.
-     * @param courageEffect the amount to add to or subtract from investigatorCourage
-     * @return the updated courage value
+     * Updates the investigator's courage, keeping it between 0 and 100.
+     * @param courageEffect the amount to add to or subtract from courage
      */
     public void updateCourage(int courageEffect) {
         this.investigatorCourage += courageEffect;
+
+        if (investigatorCourage > 100) {
+            investigatorCourage = 100;
+        }
+
+        if (investigatorCourage < 0) {
+            investigatorCourage = 0;
+        }
     }
 
     /**
-     * Updates the investigator's score by adding the score value
-     * earned from a discovered haunting event.
+     * Updates the investigator's score.
      * @param scoreValue the amount to add to the score
-     * @return the updated score
      */
     public void updateScore(int scoreValue) {
         this.investigatorScore += scoreValue;
     }
     
     /**
-     * Adds equipment found during an investigation to the equipment array for the investigator
-     * @param foundEquipment equipment that is found when searching rooms for equipment
+     * Adds equipment to the investigator's inventory if not already owned.
+     * @param foundEquipment the equipment found during a search
      */
     public void addEquipment(Equipment foundEquipment) {
-        equipment[equipmentCount] = foundEquipment;
-        equipmentCount ++;
+        for (int i = 0; i < equipment.size(); i++) {
+            if (equipment.get(i).getName().equals(foundEquipment.getName())) {
+                System.out.println("You already have this equipment in your inventory.");            }
+        }
+
+        equipment.add(foundEquipment);
     }
 
     /**
@@ -159,20 +158,22 @@ public class Investigator {
 
 
     /**
-     * adds completed count when a room has been completed by the user.
-     * criteria for completion is equipment found and haunting investigated
-     * @param completedRoom boolean - when room is completed, it increments the count
+     * Adds a completed room to the investigator's list of completed rooms.
+     * @param completedRoom the room that has been completed
      */
     public void addRoomCompleted(Rooms completedRoom) {
-    roomsCompleted[roomsCompletedCount] = completedRoom;
-    roomsCompletedCount++;
+        roomsCompleted.add(completedRoom);
     }
 
+    /**
+     * Returns the investigator's information.
+     * @return a string representation of the investigator
+     */
     @Override
     public String toString() {
         return "Investigator [name=" + name + ", investigatorCourage=" + investigatorCourage + ", investigatorScore="
-                + investigatorScore + ", eventsDiscovered=" + eventsDiscovered + ", equipmentCount=" + equipmentCount
-                + ", roomsCompletedCount=" + roomsCompletedCount + "]";
+                + investigatorScore + ", eventsDiscovered=" + eventsDiscovered + ", equipment=" + equipment
+                + ", roomsCompleted=" + roomsCompleted + "]";
     }
 
 }

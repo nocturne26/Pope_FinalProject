@@ -14,8 +14,6 @@ package driver;
  * ChatGPT: https://chatgpt.com/share/6ac473f8-4350-83ea-87f1-e581ab4e2c40
 */
 
-//maybe import javax.swing.JOptionPane; for final
-
 import model.Investigator;
 import model.Equipment;
 import model.Haunting;
@@ -53,7 +51,7 @@ public class Pope_FinalProject {
                                 Good luck, and have fun!
                                 Remember, your fate is in your hands.
 
-                                Enter -1 at any time to exit the game.
+                                Enter -1 at any menu to exit the game.
                                 ------------------------------------------------
                                 """);
         }
@@ -108,6 +106,10 @@ public class Pope_FinalProject {
                 } 
         }
 
+        /**
+         * Loads hauntings from a text file into the game.
+         * @param haunting the list of hauntings to load
+         */
         public static void loadHaunting(ArrayList<Haunting> haunting) {
                 File hauntingFile = new File("hauntings.txt");
 
@@ -134,6 +136,10 @@ public class Pope_FinalProject {
                 } 
         }
 
+        /**
+         * Loads haunted locations from a text file.
+         * @param locationList the list of locations to load
+         */
         public static void loadLocations(ArrayList<String[]> locationList) {
                 File locationFile = new File("locations.txt");
 
@@ -151,6 +157,13 @@ public class Pope_FinalProject {
                 } 
         }
 
+        /**
+         * Loads rooms and assigns their locations, hauntings, and equipment.
+         * @param roomList the list of rooms to load
+         * @param locationList the list of haunted locations
+         * @param hauntingList the list of available hauntings
+         * @param equipmentList the list of available equipment
+         */
         public static void loadRooms(ArrayList<Rooms> roomList, ArrayList<String[]> locationList, ArrayList<Haunting> hauntingList, ArrayList<Equipment> equipmentList) {
                 File roomsFile = new File("rooms.txt");
 
@@ -187,6 +200,39 @@ public class Pope_FinalProject {
                         System.out.println("Rooms file not found.");
                 }
         }
+
+        /**
+         * Checks whether all rooms in a haunted location have been completed.
+         * @param locationRooms the rooms belonging to the selected location
+         * @return true if all rooms have been completed
+         */
+        public static boolean checkLocationCompletion(ArrayList<Rooms> locationRooms) {
+                if (locationRooms.isEmpty()) {
+                        return false;
+                }
+
+                for (Rooms room : locationRooms) {
+                        if (!room.isCompleted()) {
+                                return false;
+                        }
+                }
+
+                return true;
+        }
+
+        /**
+         * Validates that the user enters an integer.
+         * @param itsukki the Scanner used to read user input
+         * @return the validated integer
+         */
+        public static int readInteger(Scanner itsukki) {
+                while (!itsukki.hasNextInt()) {
+                        System.out.println("Invalid input. Please enter a number.");
+                        itsukki.next();
+                }
+
+                return itsukki.nextInt();
+        }
         public static void main(String[] args) {
 
                 ArrayList<String[]> locationList = new ArrayList<>();
@@ -198,16 +244,6 @@ public class Pope_FinalProject {
                 loadHaunting(hauntingList);
                 loadLocations(locationList);
                 loadRooms(roomList, locationList, hauntingList, equipmentList);
-
-                roomList.get(0).getHauntingEvent()[0].setDiscovered(true);
-
-                System.out.println(roomList.get(0).getHauntingEvent()[0].isDiscovered());
-                System.out.println(roomList.get(4).getHauntingEvent()[0].isDiscovered());
-
-                roomList.get(0).getHiddenEquipment().setAvailable(true);
-
-                System.out.println(roomList.get(0).getHiddenEquipment().isAvailable());
-                System.out.println(roomList.get(4).getHiddenEquipment().isAvailable());
 
                 Scanner itsukki = new Scanner(System.in);
 
@@ -234,62 +270,89 @@ public class Pope_FinalProject {
 
                 Investigator investigator = new Investigator(investigatorName);
 
-                while (choice != GAME_INACTIVE && investigator.getInvestigatorCourage() > 0) {
+                while (choice != GAME_INACTIVE && investigator.getInvestigatorCourage() > 0 && investigator.getRoomsCompletedCount() < roomList.size()) {
                         System.out.println("\nInvestigator " + investigator.getName()
                                         + ", your current courage level is: " + investigator.getInvestigatorCourage()
                                         + " and your current score is: " + investigator.getInvestigatorScore());
-                        System.out.println("Please select a haunted location to investigate (1-5) or enter -1 to exit:");
+                        System.out.println("Please select a haunted location to investigate (1-" + locationList.size() + ") or enter -1 to exit:");
 
-                        for (int i = 0; i < roomList.size(); i++) {
-                                System.out.println((i + 1) + ". " + roomList.get(i).getLocation());
+                        for (int i = 0; i < locationList.size(); i++) {
+                            String locationName = locationList.get(i)[0];
+                                ArrayList<Rooms> locationRooms = new ArrayList<>();
+
+                                for (Rooms room : roomList) {
+                                        if (room.getLocation().equals(locationName)) {
+                                                locationRooms.add(room);
+                                        }
+                                }
+
+                                System.out.println((i + 1) + ". " + locationName
+                                        + (checkLocationCompletion(locationRooms) ? " [COMPLETED]" : ""));
                         }
 
-                        locationChoice = itsukki.nextInt();
+                        locationChoice = readInteger(itsukki);
 
                         if (locationChoice == GAME_INACTIVE) {
                                 choice = GAME_INACTIVE;
 
-                        } else if (locationChoice < 1 || locationChoice > 5) {
-                                System.out.println("Please enter a valid choice between 1-5.");
-                                locationChoice = itsukki.nextInt();
+                        } else if (locationChoice < 1 || locationChoice > locationList.size()) {
+                                System.out.println("Please enter a valid choice between 1-" + locationList.size() + ".");
 
                         } else {
-                                System.out.println("You have chosen " + roomList.get(locationChoice - 1).getLocation()
-                                                + ".");
+                                String selectedLocation = locationList.get(locationChoice - 1)[0];
+
+                                System.out.println("You have chosen " + selectedLocation + ".");
                                 System.out.println("------------------------------");
-                                System.out.println(roomList.get(locationChoice - 1).getLocationDescription());
+                                System.out.println(locationList.get(locationChoice - 1)[1]);
                                 System.out.println("------------------------------");
+                               
+                                ArrayList<Rooms> selectedLocationRooms = new ArrayList<>();
 
-                                // HauntedLocation selectedLocation = hauntedLocations[locationChoice - 1]; won't need but holding for now
+                                for (Rooms room : roomList) {
+                                        if (room.getLocation().equals(selectedLocation)) {
+                                                selectedLocationRooms.add(room);
+                                        }
+                                }
 
-                                //Rooms[] rooms = selectedLocation.getRooms(); won't need but holding for now
-
-                                while (locationChoice != LOCATION_INACTIVE && investigator.getInvestigatorCourage() > 0) {
-                                        System.out.println("Choose a room to investigate.  Choose 0 to leave this haunted location");
-
-                                        for (int i = 0; i < roomList.size(); i++) {
-                                                System.out.println((i + 1) + ". " + roomList.get(i).getRoomName());
+                                if (checkLocationCompletion(selectedLocationRooms)) {
+                                        System.out.println("You have already fully investigated this location.");
+                                        locationChoice = LOCATION_INACTIVE;
                                         }
 
-                                        roomChoice = itsukki.nextInt();
+                                while (choice != GAME_INACTIVE && locationChoice != LOCATION_INACTIVE && investigator.getInvestigatorCourage() > 0) {
+                                        System.out.println("Choose a room to investigate. Choose 0 to leave this haunted location or -1 to exit the game.");
 
-                                        if (roomChoice == 0) {
+                                        for (int i = 0; i < selectedLocationRooms.size(); i++) {
+                                                System.out.println((i + 1) + ". " + selectedLocationRooms.get(i).getRoomName()
+                                                        + (selectedLocationRooms.get(i).isCompleted() ? " [COMPLETED]" : ""));
+                                        }
+
+                                        roomChoice = readInteger(itsukki);
+
+                                        if (roomChoice == GAME_INACTIVE) {
+                                                choice = GAME_INACTIVE;
+
+                                        } else if (roomChoice == 0) {
                                                 locationChoice = LOCATION_INACTIVE;
 
-                                        } else if (roomChoice < 0 || roomChoice > 4) {
-                                                System.out.println("Please enter a valid choice between 0-4");
-                                                roomChoice = itsukki.nextInt();
+                                        } else if (roomChoice < 0 || roomChoice > selectedLocationRooms.size()) {
+                                                System.out.println("Please enter a valid choice between 0-" + selectedLocationRooms.size());
 
                                         } else {
                                                 System.out.println();
-                                                System.out.println(investigatorName + ", you have chosen " + roomList.get(roomChoice - 1).getRoomName() + ".");
+                                                System.out.println(investigatorName + ", you have chosen " + selectedLocationRooms.get(roomChoice - 1).getRoomName() + ".");
                                                 System.out.println();
-                                                System.out.println(roomList.get(roomChoice - 1).getRoomDescription());
+                                                System.out.println(selectedLocationRooms.get(roomChoice - 1).getRoomDescription());
                                                 System.out.println("------------------------------");
 
-                                                Rooms selectedRoom = roomList.get(roomChoice - 1);
+                                                Rooms selectedRoom = selectedLocationRooms.get(roomChoice - 1);
 
-                                                while (roomChoice != ROOM_INACTIVE && investigator.getInvestigatorCourage() > 0) {
+                                                if (selectedRoom.isCompleted()) {
+                                                        System.out.println("You have already fully investigated this room.");
+                                                        roomChoice = ROOM_INACTIVE;
+                                                        }
+
+                                                while (choice != GAME_INACTIVE && roomChoice != ROOM_INACTIVE && investigator.getInvestigatorCourage() > 0) {
                                                         if (!selectedRoom.isCompleted()) {
                                                                 System.out.println(
                                                                                 """
@@ -297,13 +360,20 @@ public class Pope_FinalProject {
                                                                         1. Search for equipment
                                                                         2. Investigate hauntings
                                                                         3. Leave room
+                                                                        -1. Exit game
                                                                                 """);
 
-                                                                int roomAction = itsukki.nextInt();
+                                                                int roomAction = readInteger(itsukki);
 
-                                                                if (roomAction < 1 || roomAction > 3) {
+                                                                if (roomAction == GAME_INACTIVE) {
+                                                                        choice = GAME_INACTIVE;
+                                                                        
+                                                                } else if (roomAction < 1 || roomAction > 3) {
                                                                         System.out.println("Enter a valid choice between 1-3");
-                                                                        roomAction = itsukki.nextInt();
+
+                                                                } else if (roomAction == 1 && selectedRoom.isEquipmentFound()) {
+                                                                        System.out.println("You have already collected the equipment in this room.");
+                                                                        System.out.println();
 
                                                                 } else if (roomAction == 1 && !selectedRoom.isEquipmentFound()) {
                                                                         Equipment foundEquipment = selectedRoom.getHiddenEquipment();
@@ -320,47 +390,62 @@ public class Pope_FinalProject {
                                                                         selectedRoom.setIsEquipmentFound(true);
 
                                                                 } else if (roomAction == 2) {
-                                                                        if (investigator.getInvestigatorCourage() > 0) {
-                                                                                System.out.println("You have chosen to investigate " + selectedRoom.getRoomName() + ".");
-                                                                                System.out.println("What equipment do you want to use to investigate?");
+                                                                        if (investigator.getEquipmentCount() < 1) {
+                                                                                System.out.println("""
+                                                                                        You do not have any equipment available.
+                                                                                        To find equipment, enter rooms and
+                                                                                        select search for equipment""");
+                                                                                System.out.println();
 
-                                                                                Investigator.addInvestigationAttempts(); //any attempt is counted, regardless if it is successful or not.
+                                                                        } else if (investigator.getInvestigatorCourage() > 0) {
+                                                                                System.out.println("You have chosen to investigate " + selectedRoom.getRoomName() + ".");
+                                                                                System.out.println("What equipment do you want to use to investigate? Enter -1 to exit the game.");
 
                                                                                 for (int i = 0; i < investigator.getEquipmentCount(); i++) {
-                                                                                        System.out.println((i + 1) + ". " + investigator.getEquipment()[i].getName());
+                                                                                        System.out.println((i + 1) + ". " + investigator.getEquipment().get(i).getName());
                                                                                 }
                                                                                 
                                                                                 System.out.println();
 
-                                                                                int invEquipmentChoice = itsukki.nextInt();
+                                                                                int invEquipmentChoice = readInteger(itsukki);
 
-                                                                                if (invEquipmentChoice < 1 || invEquipmentChoice > investigator.getEquipmentCount()) {
+                                                                                if (invEquipmentChoice == GAME_INACTIVE) {
+                                                                                        choice = GAME_INACTIVE;
+                                                                                        
+                                                                                } else if (invEquipmentChoice < 1 || invEquipmentChoice > investigator.getEquipmentCount()) {
                                                                                         System.out.println("Please choose a number between 1 and " + investigator.getEquipmentCount());
-                                                                                        invEquipmentChoice = itsukki.nextInt();
 
-                                                                                } else if (investigator.getEquipmentCount() < 1) {
-                                                                                        System.out.println("""
-                                                                                        You do not have any equipment available.
-                                                                                        To find equipment, enter rooms and
-                                                                                        select search for equipment""");
-                                                                                        System.out.println();
-                                                                                
                                                                                 } else {                                                                                                
-                                                                                        Equipment selectedEquipment = investigator.getEquipment()[invEquipmentChoice - 1];
+                                                                                        Equipment selectedEquipment = investigator.getEquipment().get(invEquipmentChoice - 1);
                                                                                         System.out.println("You have chosen to use " + selectedEquipment.getName());
                                                                                         System.out.println(selectedEquipment.getDescription());
                                                                                         System.out.println("Good Luck!");
                                                                                         System.out.println();
 
-                                                                                        Haunting[] event = selectedRoom.getHauntingEvent();
-                                                                                        int randomEvent = generateEvent(event.length);
+                                                                                        ArrayList<Haunting> undiscoveredHauntings = new ArrayList<>();
 
-                                                                                        Haunting selectedHaunting = event[randomEvent];
+                                                                                        for (Haunting haunting : selectedRoom.getHauntingEvent()) {
+                                                                                                if (!haunting.isDiscovered()) {
+                                                                                                        undiscoveredHauntings.add(haunting);
+                                                                                                }
+                                                                                        }
 
-                                                                                        if (selectedEquipment.getEquipmentLevel() <= selectedHaunting.getRequiredEquipmentLevel()) {
+                                                                                        if (undiscoveredHauntings.isEmpty()) {
+                                                                                                System.out.println("You have discovered all hauntings in this room.");
+                                                                                                System.out.println("Search for any remaining equipment.");
+                                                                                                continue;
+                                                                                        }
+                                                                                        
+                                                                                        Investigator.addInvestigationAttempts();
+                                                                                        int randomEvent = generateEvent(undiscoveredHauntings.size());
+                                                                                        Haunting selectedHaunting = undiscoveredHauntings.get(randomEvent);
+
+                                                                                        if (selectedHaunting.isDiscovered()) {
+                                                                                                System.out.println("You have already discovered this haunting.");
+                                                                                                System.out.println();
+                                                                                        } else if (selectedEquipment.getEquipmentLevel() < selectedHaunting.getRequiredEquipmentLevel()) {
                                                                                                 System.out.println("Your equipment is not strong enough for this haunting. Go investigate other rooms to find more equipment.");
                                                                                                 System.out.println();
-                                                                                                
                                                                                         } else {
                                                                                                 selectedHaunting.setDiscovered(true);
                                                                                                 investigator.updateScore(selectedHaunting.getScoreValue());
@@ -385,6 +470,30 @@ public class Pope_FinalProject {
                                                                                         "You have chosen to leave the room. Please choose another room or enter -1 to leave the game.");
                                                                         roomChoice = ROOM_INACTIVE;
                                                                 }
+                                                                if (choice != GAME_INACTIVE && investigator.getInvestigatorCourage() > 0 && !selectedRoom.isCompleted() && selectedRoom.checkRoomCompletion()) {
+                                                                        selectedRoom.setIsCompleted(true);
+                                                                        investigator.addRoomCompleted(selectedRoom);
+
+                                                                        investigator.updateCourage(25);
+                                                                        System.out.println("Room completion reward: +25 courage!");
+
+                                                                        System.out.println("Congratulations! You have fully investigated " 
+                                                                                + selectedRoom.getRoomName() + ".");
+                                                                        System.out.println("Rooms completed: " 
+                                                                                + investigator.getRoomsCompletedCount());
+
+                                                                        roomChoice = ROOM_INACTIVE;
+                                                                        
+                                                                        if (checkLocationCompletion(selectedLocationRooms)) {
+                                                                                System.out.println("Congratulations! You have fully investigated "
+                                                                                        + selectedLocation + ".");
+
+                                                                                investigator.updateCourage(50);
+                                                                                System.out.println("Location completion reward: +50 courage!");
+
+                                                                                locationChoice = LOCATION_INACTIVE;
+                                                                        }
+                                                                }
 
                                                         }
                                                 }
@@ -392,14 +501,22 @@ public class Pope_FinalProject {
 
                                 }
 
-                                // investigator.updateCourage(selectedHaunting.getCourageEffect()); save for
-                                // later. I'm proud of this...
                         }
 
                 }
 
-                if (choice == GAME_INACTIVE) {
+                if (investigator.getInvestigatorCourage() <= 0) {
+                        System.out.println("The darkness has consumed your courage.");
+                        System.out.println("Your investigation ends here. Game over.");
+                } else if (!roomList.isEmpty() && investigator.getRoomsCompletedCount() == roomList.size()) {
+                        System.out.println("Congratulations, Investigator " + investigator.getName() + "!");
+                        System.out.println("You have uncovered every haunting and survived every location.");
+                        System.out.println("The veil has been broken.");
+                        System.out.println("YOU WIN!");
+                } else if (choice == GAME_INACTIVE) {
                         System.out.println("You have chosen to end the game.");
+                }
+                        
                         System.out.println("Here are your game statistics...");
                         System.out.println("Equipment located: " + investigator.getEquipmentCount());
                         System.out.println("Hauntings endured: " + investigator.getEventsDiscovered());
@@ -407,7 +524,7 @@ public class Pope_FinalProject {
                         System.out.println("Rooms completed: " + investigator.getRoomsCompletedCount());
                         System.out.println("Remaining courage: " + investigator.getInvestigatorCourage());
                         System.out.println("Player score: " + investigator.getInvestigatorScore());
-                }
+                
                 itsukki.close();
         
         }
