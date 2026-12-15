@@ -5,12 +5,6 @@
  * Operating System: Linux Debian
  * IDE: VS Code
  * Program Description(short): Final Project - Veilbreak 
- *
- * Academic Honesty: I attest that this is my original work.
- * I have not used unauthorized source code, either modified or unmodified.
- *
- * Documentation of Resources Used: 
- * ChatGPT: https://chatgpt.com/share/6ac473f8-4350-83ea-87f1-e581ab4e2c40
  */
 
 package model;
@@ -28,6 +22,9 @@ public class Equipment {
         this.isAvailable = false;
     }
 
+    // This was created after moving everything to text files. Was having issues with Equipment not being found in 
+    // Rooms when it was created in the text file. This constructor allows for Equipment to be created 
+    // from another Equipment object, which is how it is being done in the text file.
     public Equipment(Equipment original) {
         this.name = original.name;
         this.description = original.description;
@@ -74,10 +71,43 @@ public class Equipment {
         this.isAvailable = isAvailable;
     }
 
-    /**
-     * Returns the equipment information.
-     * @return a string representation of the equipment
-     */
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + ((description == null) ? 0 : description.hashCode());
+        result = prime * result + equipmentLevel;
+        result = prime * result + (isAvailable ? 1231 : 1237);
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Equipment other = (Equipment) obj;
+        if (name == null) {
+            if (other.name != null)
+                return false;
+        } else if (!name.equals(other.name))
+            return false;
+        if (description == null) {
+            if (other.description != null)
+                return false;
+        } else if (!description.equals(other.description))
+            return false;
+        if (equipmentLevel != other.equipmentLevel)
+            return false;
+        if (isAvailable != other.isAvailable)
+            return false;
+        return true;
+    }
+
     @Override
     public String toString() {
         return "Equipment [name=" + name + ", description=" + description + ", equipmentLevel=" + equipmentLevel

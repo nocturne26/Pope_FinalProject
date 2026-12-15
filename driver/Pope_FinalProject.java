@@ -12,12 +12,19 @@ package driver;
  *
  * Documentation of Resources Used: 
  * ChatGPT: https://chatgpt.com/share/6ac473f8-4350-83ea-87f1-e581ab4e2c40
+ * https://docs.oracle.com/javase/8/docs/api/java/lang/String.html
+ * https://www.geeksforgeeks.org/java/copy-constructor-in-java/
+ * https://medium.com/@AlexanderObregon/advanced-java-classes-and-objects-guide-f9ea437f0839
+ * https://www.geeksforgeeks.org/java/file-handling-in-java/
 */
 
 import model.Investigator;
 import model.Equipment;
 import model.Haunting;
 import model.Rooms;
+import model.ResidualHaunting;
+import model.IntelligentHaunting;
+import model.PoltergeistHaunting;
 
 import java.util.Scanner;
 import java.util.Random;
@@ -120,14 +127,36 @@ public class Pope_FinalProject {
                         String value = fileIn.nextLine();
                         String[] parts = value.split("--");
                         String[] attributes = parts[2].split(", ");
-                        Haunting currentHaunting = new Haunting(
-                        parts[0],
-                        parts[1],
-                        Integer.parseInt(attributes[0]),
-                        Integer.parseInt(attributes[1]),
-                        Integer.parseInt(attributes[2]),
-                        Integer.parseInt(attributes[3])
-                        );
+
+                        Haunting currentHaunting;
+                                switch (parts[3]) {
+                                case "RESIDUAL" -> currentHaunting = new ResidualHaunting(
+                                        parts[0],
+                                        parts[1],
+                                        Integer.parseInt(attributes[0]),
+                                        Integer.parseInt(attributes[1]),
+                                        Integer.parseInt(attributes[2]),
+                                        Integer.parseInt(attributes[3]));
+
+                                case "INTELLIGENT" -> currentHaunting = new IntelligentHaunting(
+                                        parts[0],
+                                        parts[1],
+                                        Integer.parseInt(attributes[0]),
+                                        Integer.parseInt(attributes[1]),
+                                        Integer.parseInt(attributes[2]),
+                                        Integer.parseInt(attributes[3]));
+
+                                case "POLTERGEIST" -> currentHaunting = new PoltergeistHaunting(
+                                        parts[0],
+                                        parts[1],
+                                        Integer.parseInt(attributes[0]),
+                                        Integer.parseInt(attributes[1]),
+                                        Integer.parseInt(attributes[2]),
+                                        Integer.parseInt(attributes[3]));
+
+                                default -> throw new IllegalArgumentException("Invalid haunting type: " + parts[3]);
+                                }
+                        
                         haunting.add(currentHaunting);
                 }
                 fileIn.close();
@@ -186,7 +215,7 @@ public class Pope_FinalProject {
                                 Haunting[] hauntingEvent = new Haunting[hauntingIndices.length];
                                 for (int i = 0; i < hauntingIndices.length; i++) {
                                         int hauntingIndex = Integer.parseInt(hauntingIndices[i]);
-                                        hauntingEvent[i] = new Haunting(hauntingList.get(hauntingIndex));
+                                        hauntingEvent[i] = hauntingList.get(hauntingIndex).copy();
                                 }                                      
 
                                 int equipmentIndex = Integer.parseInt(parts[4]);
@@ -257,13 +286,11 @@ public class Pope_FinalProject {
                 displayInstructions();
 
                 System.out.println("Investigator, please enter your first name: ");
-                String investigatorName = itsukki.next(); 
+                String investigatorName = itsukki.nextLine().trim(); 
 
-                itsukki.nextLine(); // Clears scanner
-
-                while (investigatorName.isEmpty() || !investigatorName.matches("[A-Za-z ]+")) {
-                        System.out.println("Investigator name cannot be empty and must contain only letters and spaces. Please enter your name:");
-                        investigatorName = itsukki.nextLine();
+                while (investigatorName.isEmpty() || !investigatorName.matches("[A-Za-z]+")) {
+                        System.out.println("Please enter a first name containing only letters:");
+                        investigatorName = itsukki.nextLine().trim();
                 }
 
                 investigatorName = formatInvestigatorName(investigatorName);
@@ -454,6 +481,7 @@ public class Pope_FinalProject {
                                                                                                 
                                                                                                 System.out.println(selectedHaunting.getName());
                                                                                                 System.out.println(selectedHaunting.getDescription());
+                                                                                                System.out.println(selectedHaunting.getInvestigationMessage());
                                                                                                 System.out.println("Your courage was affected! " + selectedHaunting.getCourageEffect());
                                                                                                 System.out.println("Player Score: " + investigator.getInvestigatorScore());
                                                                                                 System.out.println("-----------------------------");                                                                        
@@ -461,7 +489,7 @@ public class Pope_FinalProject {
                                                                                 }
 
                                                                         } else {
-                                                                                
+                                                                        
 
                                                                         }
 

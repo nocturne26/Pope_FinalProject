@@ -5,18 +5,14 @@
  * Operating System: Linux Debian
  * IDE: VS Code
  * Program Description(short): Final Project - Veilbreak 
- *
- * Academic Honesty: I attest that this is my original work.
- * I have not used unauthorized source code, either modified or unmodified.
- *
- * Documentation of Resources Used: 
- * ChatGPT: https://chatgpt.com/share/6ac473f8-4350-83ea-87f1-e581ab4e2c40
  */
 
 package model;
 
+import java.util.Arrays;
+
 public class Rooms {
-    
+
     private String location, locationDescription, roomName, roomDescription;
     private Haunting[] hauntingEvent;
     private Equipment hiddenEquipment;
@@ -33,7 +29,8 @@ public class Rooms {
         this.isEquipmentFound = false;
     }
 
-    public Rooms(String location, String locationDescription, String roomName, String roomDescription, Haunting[] hauntingEvent, Equipment hiddenEquipment) {
+    public Rooms(String location, String locationDescription, String roomName, String roomDescription,
+            Haunting[] hauntingEvent, Equipment hiddenEquipment) {
         this.location = location;
         this.locationDescription = locationDescription;
         this.roomName = roomName;
@@ -84,7 +81,7 @@ public class Rooms {
         this.locationDescription = locationDescription;
     }
 
-     public void setRoomName(String roomName) {
+    public void setRoomName(String roomName) {
         this.roomName = roomName;
     }
 
@@ -92,7 +89,7 @@ public class Rooms {
         this.roomDescription = roomDescription;
     }
 
-   public void setIsCompleted(boolean isCompleted) {
+    public void setIsCompleted(boolean isCompleted) {
         this.isCompleted = isCompleted;
     }
 
@@ -100,11 +97,12 @@ public class Rooms {
         this.isEquipmentFound = isEquipmentFound;
     }
 
-/**
- * Checks whether the room's equipment has been collected
- * and all hauntings have been discovered.
- * @return true if all room completion requirements are met
- */
+    /**
+     * Checks whether the room's equipment has been collected
+     * and all hauntings have been discovered.
+     * 
+     * @return true if all room completion requirements are met
+     */
     public boolean checkRoomCompletion() {
         if (!isEquipmentFound) {
             return false;
@@ -118,13 +116,69 @@ public class Rooms {
 
         return true;
     }
-    /**
-     * Returns the room's information.
-     * @return a string representation of the room
-     */
+
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((location == null) ? 0 : location.hashCode());
+        result = prime * result + ((locationDescription == null) ? 0 : locationDescription.hashCode());
+        result = prime * result + ((roomName == null) ? 0 : roomName.hashCode());
+        result = prime * result + ((roomDescription == null) ? 0 : roomDescription.hashCode());
+        result = prime * result + Arrays.hashCode(hauntingEvent);
+        result = prime * result + ((hiddenEquipment == null) ? 0 : hiddenEquipment.hashCode());
+        result = prime * result + (isCompleted ? 1231 : 1237);
+        result = prime * result + (isEquipmentFound ? 1231 : 1237);
+        return result;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Rooms other = (Rooms) obj;
+        if (location == null) {
+            if (other.location != null)
+                return false;
+        } else if (!location.equals(other.location))
+            return false;
+        if (locationDescription == null) {
+            if (other.locationDescription != null)
+                return false;
+        } else if (!locationDescription.equals(other.locationDescription))
+            return false;
+        if (roomName == null) {
+            if (other.roomName != null)
+                return false;
+        } else if (!roomName.equals(other.roomName))
+            return false;
+        if (roomDescription == null) {
+            if (other.roomDescription != null)
+                return false;
+        } else if (!roomDescription.equals(other.roomDescription))
+            return false;
+        if (!Arrays.equals(hauntingEvent, other.hauntingEvent))
+            return false;
+        if (hiddenEquipment == null) {
+            if (other.hiddenEquipment != null)
+                return false;
+        } else if (!hiddenEquipment.equals(other.hiddenEquipment))
+            return false;
+        if (isCompleted != other.isCompleted)
+            return false;
+        if (isEquipmentFound != other.isEquipmentFound)
+            return false;
+        return true;
+    }
+
     @Override
     public String toString() {
-        return "Rooms [location=" + location + ", locationDescription=" + locationDescription + "roomName=" + roomName + ", roomDescription=" + roomDescription + ", hiddenEquipment=" + hiddenEquipment
+        return "Rooms [location=" + location + ", locationDescription=" + locationDescription + "roomName=" + roomName
+                + ", roomDescription=" + roomDescription + ", hiddenEquipment=" + hiddenEquipment
                 + ", isCompleted=" + isCompleted + ", isEquipmentFound=" + isEquipmentFound + "]";
     }
 

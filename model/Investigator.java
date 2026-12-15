@@ -5,12 +5,6 @@
  * Operating System: Linux Debian
  * IDE: VS Code
  * Program Description(short): Final Project - Veilbreak 
- *
- * Academic Honesty: I attest that this is my original work.
- * I have not used unauthorized source code, either modified or unmodified.
- *
- * Documentation of Resources Used: 
- * ChatGPT: https://chatgpt.com/share/6ac473f8-4350-83ea-87f1-e581ab4e2c40
  */
 
 package model;
@@ -134,7 +128,9 @@ public class Investigator {
     public void addEquipment(Equipment foundEquipment) {
         for (int i = 0; i < equipment.size(); i++) {
             if (equipment.get(i).getName().equals(foundEquipment.getName())) {
-                System.out.println("You already have this equipment in your inventory.");            }
+                System.out.println("You already have this equipment in your inventory.");           
+                return;
+            }
         }
 
         equipment.add(foundEquipment);
@@ -164,11 +160,53 @@ public class Investigator {
     public void addRoomCompleted(Rooms completedRoom) {
         roomsCompleted.add(completedRoom);
     }
+    
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((name == null) ? 0 : name.hashCode());
+        result = prime * result + investigatorCourage;
+        result = prime * result + investigatorScore;
+        result = prime * result + eventsDiscovered;
+        result = prime * result + ((equipment == null) ? 0 : equipment.hashCode());
+        result = prime * result + ((roomsCompleted == null) ? 0 : roomsCompleted.hashCode());
+        return result;
+    }
 
-    /**
-     * Returns the investigator's information.
-     * @return a string representation of the investigator
-     */
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj)
+            return true;
+        if (obj == null)
+            return false;
+        if (getClass() != obj.getClass())
+            return false;
+        Investigator other = (Investigator) obj;
+        if (name == null) {
+            if (other.name != null)
+                return false;
+        } else if (!name.equals(other.name))
+            return false;
+        if (investigatorCourage != other.investigatorCourage)
+            return false;
+        if (investigatorScore != other.investigatorScore)
+            return false;
+        if (eventsDiscovered != other.eventsDiscovered)
+            return false;
+        if (equipment == null) {
+            if (other.equipment != null)
+                return false;
+        } else if (!equipment.equals(other.equipment))
+            return false;
+        if (roomsCompleted == null) {
+            if (other.roomsCompleted != null)
+                return false;
+        } else if (!roomsCompleted.equals(other.roomsCompleted))
+            return false;
+        return true;
+    }
+
     @Override
     public String toString() {
         return "Investigator [name=" + name + ", investigatorCourage=" + investigatorCourage + ", investigatorScore="

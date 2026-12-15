@@ -10,4 +10,29 @@ Goals for the next week:
 
 12/7/26
 
-I am going to be completely honest. I haven't touched this project since 11/16. This has been a really tough time. I haven't touched hardly any of my work. This week I'll be refiguring out where I am and continuing my work on this project.
+I am going to be completely honest. I haven't touched this project since 11/16. This has been a really tough time. 
+I haven't touched hardly any of my work. This week I'll be refiguring out where I am and continuing my work on this project.
+
+12/11/26
+Even though I hadn't touched this project in a while, I did have a lot of ideas on how I wanted to continue this game play.
+There were a lot of additions I wanted to look at such as:
+    1. Moving all arrays over to txt files.
+    2. Creating the polymorphism in a way that made sense, which in an investigator sense is different types of hauntings
+    3. Fixing some issues that were persistent after midterms testing like duplicates in hauntings and equipment.
+    4. Testing testing testing.
+    5. Utilizing an interface for this game.  GUI? Maybe, but I don't really like that type of game play for this.
+        Leaning more towards adding another website onto my server and creating it as a webpage that anyone can play
+        BECAUSE, I have a lot of experience in this and it wouldn't be relatively too difficult and I can keep the 
+        JAVA language the main point behind everything. Terminal's cool, but people have to know how to use a ZIP
+        file in order to play it. 
+
+12/14/26
+I have been working on this non stop for days getting all the bugs figured out and get this game play working
+properly with everything moving to txt files. I ended up removing a class altogether (hauntedLocations) and putting 
+it in with Rooms but then when it came to the txt file, there was so much repetition and then I couldn't figure out
+how to keep it from duplicating the main locations when it would load them for game play, so I separated them. Cleaned 
+up the rooms.txt file a lot because now I can just reference it numerically.
+
+I know it's due tonight, but I still want to create the website for it.  I do have everything done according to your
+requirements. After this term is done, I'll go back through and create a skeleton copy for other people wanting to 
+build games similar to this style. I'm not sure how else it would be used, but it's a step one, step two type program.
